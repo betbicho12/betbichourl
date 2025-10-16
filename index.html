@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#ff6b35">
+    <title>BetBicho Premium - Sincronização Completa</title>
+    <style>
+        /* RESET E CONFIGURAÇÕES GERAIS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: 100%;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        :root {
+            --primary-color: #ff6b35;
+            --secondary-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --warning-color: #f39c12;
+            --info-color: #3498db;
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --bg-gradient: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+        }
+        
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            position: relative;
+            touch-action: manipulation;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--bg-gradient);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            color: white;
+            line-height: 1.5;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* CONTAINER PRINCIPAL */
+        .container {
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 15px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* TELAS DE AUTENTICAÇÃO */
+        .auth-screen {
+            background: rgba(0, 0, 0, 0.85);
+            border-radius: 20px;
+            padding: 25px 20px;
+            margin-bottom: 20px;
+            width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(10px);
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .auth-header h2 {
+            font-size: clamp(20px, 5vw, 24px);
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .instructions {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .instructions h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .instructions p {
+            margin-bottom: 8px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            flex: 1;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--light-color);
+        }
+        
+        .form-input {
+            padding: 18px 16px;
+            border: none;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.95);
+            font-size: 16px;
+            width: 100%;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* BOTÕES */
+        .btn {
+            padding: 18px;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            -webkit-user-select: none;
+            user-select: none;
+            touch-action: manipulation;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), #ff8e53);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.6);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-secondary:active {
+            background: rgba(255, 255, 255, 0.25);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+        
+        .btn-small {
+            padding: 12px;
+            font-size: 14px;
+        }
+        
+        .auth-footer {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        /* SEÇÃO DE SINCRONIZAÇÃO */
+        .sync-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid var(--info-color);
+        }
+        
+        .sync-section h3 {
+            color: var(--info-color);
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 18px;
+        }
+        
+        .sync-code-display {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+            font-family: monospace;
+            font-size: 14px;
+            word-break: break-all;
+            border: 2px dashed var(--secondary-color);
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .sync-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        /* MENSAGENS */
+        .message {
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 10px 0;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .message-success {
+            background: rgba(46, 204, 113, 0.2);
+            border: 1px solid var(--secondary-color);
+            color: var(--secondary-color);
+        }
+        
+        .message-error {
+            background: rgba(231, 76, 60, 0.2);
+            border: 1px solid var(--danger-color);
+            color: var(--danger-color);
+        }
+        
+        .message-info {
+            background: rgba(52, 152, 219, 0.2);
+            border: 1px solid var(--info-color);
+            color: var(--info-color);
+        }
+        
+        /* MODAIS */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            padding: 20px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .modal-content {
+            background: rgba(0, 0, 0, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            width: 100%;
+            max-width: 500px;
+            margin: auto;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 20px;
+            color: var(--primary-color);
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-body {
+            margin-bottom: 25px;
+        }
+        
+        .modal-footer {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        /* ANIMAÇÕES */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* RESPONSIVO */
+        @media (max-width: 767px) {
+            .sync-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .sync-code-display {
+                font-size: 12px;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .container {
+                max-width: 750px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Tela de Cadastro -->
+        <div class="auth-screen" id="register-screen">
+            <div class="auth-header">
+                <h2>📱 BetBicho Premium</h2>
+                <p style="opacity: 0.8; font-size: 14px; margin-top: 8px;">
+                    Sistema Multi-Dispositivo com Sincronização
+                </p>
+            </div>
+            
+            <div class="instructions">
+                <h3>🎯 Como Funciona a Sincronização:</h3>
+                <p>1. <strong>Cadastre-se</strong> no seu dispositivo principal</p>
+                <p>2. <strong>Gere um código</strong> de sincronização</p>
+                <p>3. <strong>Use o código</strong> em outros dispositivos</p>
+                <p>4. <strong>Pronto!</strong> Sua conta estará em todos os lugares</p>
+            </div>
+
+            <form class="auth-form" id="register-form">
+                <div class="form-group">
+                    <label class="form-label">Nome Completo</label>
+                    <input type="text" class="form-input" id="register-name" placeholder="Seu nome completo" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">CPF</label>
+                    <input type="text" class="form-input" id="register-cpf" placeholder="Apenas números" maxlength="11" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">WhatsApp</label>
+                    <input type="text" class="form-input" id="register-phone" placeholder="Com DDD" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Senha</label>
+                    <input type="text" class="form-input" id="register-password" placeholder="4 letras + 4 números" maxlength="8" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="register-btn">
+                    ✅ Solicitar Cadastro
+                </button>
+                
+                <div class="auth-footer">
+                    <button type="button" class="btn btn-secondary" id="go-to-login">
+                        🔑 Já tenho cadastro
+                    </button>
+                    
+                    <button type="button" class="btn btn-info" id="show-sync-section">
+                        🔄 Sincronizar Dispositivo
+                    </button>
+                </div>
+            </form>
+            
+            <!-- Seção de Sincronização -->
+            <div class="sync-section hidden" id="sync-section">
+                <h3>🔗 Sincronização Multi-Dispositivo</h3>
+                
+                <div class="sync-options">
+                    <button class="btn btn-success btn-small" id="generate-sync-code">
+                        📱 Gerar Código
+                    </button>
+                    <button class="btn btn-primary btn-small" id="import-sync-code">
+                        📥 Importar Código
+                    </button>
+                </div>
+                
+                <!-- Área para gerar código -->
+                <div id="generate-area" class="hidden">
+                    <div class="instructions">
+                        <p><strong>Dispositivo PRINCIPAL:</strong> Gere o código aqui e use em outros dispositivos</p>
+                    </div>
+                    <div class="sync-code-display" id="sync-code-display">
+                        Clique em "Gerar Código" acima
+                    </div>
+                    <button class="btn btn-warning btn-small" id="copy-sync-code">
+                        📋 Copiar Código
+                    </button>
+                </div>
+                
+                <!-- Área para importar código -->
+                <div id="import-area" class="hidden">
+                    <div class="instructions">
+                        <p><strong>Outros dispositivos:</strong> Cole o código gerado no dispositivo principal</p>
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-input" id="sync-code-input" 
+                                  placeholder="Cole aqui o código de sincronização..." 
+                                  rows="4"></textarea>
+                    </div>
+                    <button class="btn btn-success btn-small" id="confirm-import">
+                        ✅ Sincronizar Conta
+                    </button>
+                </div>
+            </div>
+            
+            <div id="register-message"></div>
+        </div>
+
+        <!-- Tela de Login -->
+        <div class="auth-screen hidden" id="login-screen">
+            <div class="auth-header">
+                <h2>🔑 Login BetBicho</h2>
+                <p style="opacity: 0.8; font-size: 14px; margin-top: 8px;">
+                    Acesse sua conta sincronizada
+                </p>
+            </div>
+            
+            <div class="instructions">
+                <h3>💡 Dica Importante:</h3>
+                <p>Sua conta está disponível em todos os dispositivos onde você sincronizou!</p>
+                <p>Use a mesma senha em qualquer dispositivo.</p>
+            </div>
+
+            <form class="auth-form" id="login-form">
+                <div class="form-group">
+                    <label class="form-label">Senha</label>
+                    <input type="text" class="form-input" id="login-password" placeholder="Digite sua senha" maxlength="8" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="login-btn">
+                    🎮 Entrar no Jogo
+                </button>
+                
+                <div class="auth-footer">
+                    <button type="button" class="btn btn-secondary" id="go-to-register">
+                        📝 Fazer Cadastro
+                    </button>
+                    
+                    <button type="button" class="btn btn-info" id="login-show-sync">
+                        🔄 Sincronizar
+                    </button>
+                </div>
+            </form>
+            
+            <div id="login-message"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Sucesso -->
+    <div class="modal" id="success-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">🎉 Sucesso!</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="success-message"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="success-ok">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== CONFIGURAÇÕES ==========
+        const SYNC_STORAGE_KEY = "betbicho_sync_data";
+        const PLAYERS_STORAGE_KEY = "betbicho_players";
+        const PENDING_STORAGE_KEY = "betbicho_pending";
+        const SYNC_CODE_VERSION = "2.0";
+
+        // ========== ESTADO DO JOGO ==========
+        let currentPlayer = null;
+
+        // ========== INICIALIZAÇÃO ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeData();
+            setupEventListeners();
+            checkAutoLogin();
+        });
+
+        function initializeData() {
+            // Inicializar dados se não existirem
+            if (!localStorage.getItem(PLAYERS_STORAGE_KEY)) {
+                localStorage.setItem(PLAYERS_STORAGE_KEY, JSON.stringify([]));
+            }
+            if (!localStorage.getItem(PENDING_STORAGE_KEY)) {
+                localStorage.setItem(PENDING_STORAGE_KEY, JSON.stringify([]));
+            }
+            if (!localStorage.getItem(SYNC_STORAGE_KEY)) {
+                localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify({}));
+            }
+        }
+
+        function setupEventListeners() {
+            // Navegação
+            document.getElementById('go-to-login').addEventListener('click', () => showScreen('login'));
+            document.getElementById('go-to-register').addEventListener('click', () => showScreen('register'));
+            
+            // Formulários
+            document.getElementById('register-form').addEventListener('submit', handleRegistration);
+            document.getElementById('login-form').addEventListener('submit', handleLogin);
+            
+            // Sincronização
+            document.getElementById('show-sync-section').addEventListener('click', showSyncSection);
+            document.getElementById('login-show-sync').addEventListener('click', showSyncSection);
+            document.getElementById('generate-sync-code').addEventListener('click', showGenerateArea);
+            document.getElementById('import-sync-code').addEventListener('click', showImportArea);
+            document.getElementById('copy-sync-code').addEventListener('click', copySyncCode);
+            document.getElementById('confirm-import').addEventListener('click', importSyncCode);
+            
+            // Modal
+            document.getElementById('success-ok').addEventListener('click', hideSuccessModal);
+            document.querySelectorAll('.modal-close').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.closest('.modal').style.display = 'none';
+                });
+            });
+
+            // Validações
+            document.getElementById('register-cpf').addEventListener('input', function(e) {
+                e.target.value = e.target.value.replace(/\D/g, '');
+            });
+            
+            document.getElementById('register-phone').addEventListener('input', function(e) {
+                e.target.value = e.target.value.replace(/\D/g, '');
+            });
+            
+            document.getElementById('register-password').addEventListener('input', function(e) {
+                let value = e.target.value.replace(/[^a-zA-Z0-9]/g, '');
+                e.target.value = value.slice(0, 8);
+            });
+        }
+
+        function checkAutoLogin() {
+            const syncData = getSyncData();
+            if (syncData.currentPlayer) {
+                currentPlayer = syncData.currentPlayer;
+                showScreen('login');
+                showMessage('✅ Sessão restaurada! Faça login novamente.', 'success', 'login');
+            }
+        }
+
+        // ========== SISTEMA DE SINCRONIZAÇÃO ==========
+        function showSyncSection() {
+            const syncSection = document.getElementById('sync-section');
+            syncSection.classList.remove('hidden');
+            syncSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showGenerateArea() {
+            document.getElementById('generate-area').classList.remove('hidden');
+            document.getElementById('import-area').classList.add('hidden');
+            generateSyncCode();
+        }
+
+        function showImportArea() {
+            document.getElementById('import-area').classList.remove('hidden');
+            document.getElementById('generate-area').classList.add('hidden');
+        }
+
+        function generateSyncCode() {
+            // Coletar TODOS os dados do sistema
+            const systemData = {
+                version: SYNC_CODE_VERSION,
+                timestamp: new Date().toISOString(),
+                data: {
+                    players: getPlayers(),
+                    pending: getPendingRegistrations(),
+                    sync: getSyncData()
+                },
+                checksum: generateChecksum()
+            };
+
+            // Converter para código Base64
+            const jsonString = JSON.stringify(systemData);
+            const syncCode = btoa(unescape(encodeURIComponent(jsonString)));
+            
+            // Exibir o código
+            document.getElementById('sync-code-display').textContent = syncCode;
+            
+            showMessage('✅ Código gerado com sucesso!', 'success', 'register');
+        }
+
+        function copySyncCode() {
+            const syncCode = document.getElementById('sync-code-display').textContent;
+            
+            if (syncCode && !syncCode.includes('Clique')) {
+                navigator.clipboard.writeText(syncCode).then(() => {
+                    showMessage('📋 Código copiado! Cole em outro dispositivo.', 'success', 'register');
+                }).catch(() => {
+                    // Fallback para dispositivos antigos
+                    const textArea = document.createElement('textarea');
+                    textArea.value = syncCode;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    showMessage('📋 Código copiado!', 'success', 'register');
+                });
+            }
+        }
+
+        function importSyncCode() {
+            const syncCode = document.getElementById('sync-code-input').value.trim();
+            
+            if (!syncCode) {
+                showMessage('❌ Cole um código válido!', 'error', 'register');
+                return;
+            }
+
+            try {
+                // Decodificar o código
+                const jsonString = decodeURIComponent(escape(atob(syncCode)));
+                const systemData = JSON.parse(jsonString);
+                
+                // Verificar versão
+                if (systemData.version !== SYNC_CODE_VERSION) {
+                    showMessage('❌ Código incompatível! Gere um novo.', 'error', 'register');
+                    return;
+                }
+
+                // Restaurar todos os dados
+                localStorage.setItem(PLAYERS_STORAGE_KEY, JSON.stringify(systemData.data.players));
+                localStorage.setItem(PENDING_STORAGE_KEY, JSON.stringify(systemData.data.pending));
+                localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify(systemData.data.sync));
+
+                showSuccessMessage(
+                    '✅ Sincronização concluída!<br><br>' +
+                    '📊 Dados importados:<br>' +
+                    `• ${systemData.data.players.length} jogadores ativos<br>` +
+                    `• ${systemData.data.pending.length} cadastros pendentes<br><br>` +
+                    'Agora você pode fazer login em qualquer dispositivo!'
+                );
+
+                // Limpar campo
+                document.getElementById('sync-code-input').value = '';
+
+            } catch (error) {
+                console.error('Erro na sincronização:', error);
+                showMessage('❌ Código inválido ou corrompido!', 'error', 'register');
+            }
+        }
+
+        function generateChecksum() {
+            const data = {
+                players: getPlayers(),
+                pending: getPendingRegistrations()
+            };
+            const str = JSON.stringify(data);
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                const char = str.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
+            }
+            return hash;
+        }
+
+        // ========== SISTEMA DE CADASTRO E LOGIN ==========
+        function handleRegistration(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('register-name').value.trim();
+            const cpf = document.getElementById('register-cpf').value.trim();
+            const phone = document.getElementById('register-phone').value.trim();
+            const password = document.getElementById('register-password').value.trim();
+
+            // Validações
+            if (!name || !cpf || !phone || !password) {
+                showMessage('❌ Preencha todos os campos!', 'error', 'register');
+                return;
+            }
+
+            if (cpf.length !== 11) {
+                showMessage('❌ CPF deve ter 11 dígitos!', 'error', 'register');
+                return;
+            }
+
+            const passwordRegex = /^(?=.*[a-zA-Z])(?=.*\d)[a-zA-Z\d]{8}$/;
+            if (!passwordRegex.test(password)) {
+                showMessage('❌ Senha: 4 letras + 4 números!', 'error', 'register');
+                return;
+            }
+
+            // Verificar se CPF já existe
+            const players = getPlayers();
+            const pending = getPendingRegistrations();
+            
+            if (players.find(p => p.cpf === cpf) || pending.find(p => p.cpf === cpf)) {
+                showMessage('❌ CPF já cadastrado!', 'error', 'register');
+                return;
+            }
+
+            // Criar novo jogador
+            const newPlayer = {
+                id: Date.now().toString(),
+                name: name,
+                phone: phone,
+                cpf: cpf,
+                password: password,
+                balance: 0,
+                status: "Aguardando Aprovação",
+                createdAt: new Date().toISOString()
+            };
+
+            // Salvar nos pendentes
+            if (savePendingRegistration(newPlayer)) {
+                showSuccessMessage(
+                    '✅ Cadastro solicitado com sucesso!<br><br>' +
+                    '📋 Seus dados:<br>' +
+                    `👤 Nome: ${name}<br>` +
+                    `📱 WhatsApp: ${phone}<br>` +
+                    `🆔 CPF: ${cpf}<br><br>` +
+                    '⏳ Aguarde a aprovação do administrador.<br>' +
+                    '💡 Use a sincronização para acessar em outros dispositivos!'
+                );
+
+                // Limpar formulário
+                document.getElementById('register-form').reset();
+                
+                // Mostrar seção de sincronização
+                showSyncSection();
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const password = document.getElementById('login-password').value.trim();
+            
+            if (!password) {
+                showMessage('❌ Digite sua senha!', 'error', 'login');
+                return;
+            }
+
+            // Buscar em jogadores ativos
+            const players = getPlayers();
+            let player = players.find(p => p.password === password);
+            
+            // Se não encontrou, buscar em pendentes
+            if (!player) {
+                const pending = getPendingRegistrations();
+                player = pending.find(p => p.password === password);
+            }
+
+            if (player) {
+                currentPlayer = player;
+                
+                // Salvar sessão atual
+                const syncData = getSyncData();
+                syncData.currentPlayer = player;
+                saveSyncData(syncData);
+                
+                showSuccessMessage(
+                    `🎉 Bem-vindo de volta, ${player.name}!<br><br>` +
+                    `💰 Saldo: R$ ${player.balance?.toFixed(2) || '0,00'}<br>` +
+                    `📊 Status: ${player.status}<br><br>` +
+                    '✅ Login realizado com sucesso!'
+                );
+            } else {
+                showMessage('❌ Senha incorreta!', 'error', 'login');
+            }
+        }
+
+        // ========== FUNÇÕES AUXILIARES ==========
+        function showScreen(screen) {
+            document.getElementById('register-screen').classList.add('hidden');
+            document.getElementById('login-screen').classList.add('hidden');
+            
+            if (screen === 'register') {
+                document.getElementById('register-screen').classList.remove('hidden');
+            } else if (screen === 'login') {
+                document.getElementById('login-screen').classList.remove('hidden');
+            }
+        }
+
+        function showMessage(text, type, screen = 'register') {
+            const messageDiv = document.getElementById(`${screen}-message`);
+            messageDiv.innerHTML = `<div class="message message-${type}">${text}</div>`;
+            
+            setTimeout(() => {
+                if (messageDiv.innerHTML.includes(text)) {
+                    messageDiv.innerHTML = '';
+                }
+            }, 5000);
+        }
+
+        function showSuccessMessage(html) {
+            document.getElementById('success-message').innerHTML = html;
+            document.getElementById('success-modal').style.display = 'flex';
+        }
+
+        function hideSuccessModal() {
+            document.getElementById('success-modal').style.display = 'none';
+        }
+
+        // ========== SISTEMA DE ARMAZENAMENTO ==========
+        function getPlayers() {
+            try {
+                return JSON.parse(localStorage.getItem(PLAYERS_STORAGE_KEY)) || [];
+            } catch {
+                return [];
+            }
+        }
+
+        function getPendingRegistrations() {
+            try {
+                return JSON.parse(localStorage.getItem(PENDING_STORAGE_KEY)) || [];
+            } catch {
+                return [];
+            }
+        }
+
+        function getSyncData() {
+            try {
+                return JSON.parse(localStorage.getItem(SYNC_STORAGE_KEY)) || {};
+            } catch {
+                return {};
+            }
+        }
+
+        function savePendingRegistration(player) {
+            try {
+                const pending = getPendingRegistrations();
+                pending.push(player);
+                localStorage.setItem(PENDING_STORAGE_KEY, JSON.stringify(pending));
+                return true;
+            } catch {
+                return false;
+            }
+        }
+
+        function saveSyncData(data) {
+            try {
+                localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify(data));
+                return true;
+            } catch {
+                return false;
+            }
+        }
+
+        // ========== FUNÇÃO PARA TESTE (REMOVA NA PRODUÇÃO) ==========
+        function createTestData() {
+            const testPlayer = {
+                id: "test123",
+                name: "João Silva Teste",
+                phone: "11999999999",
+                cpf: "12345678901",
+                password: "test1234",
+                balance: 100.00,
+                status: "Ativo",
+                createdAt: new Date().toISOString()
+            };
+
+            const players = getPlayers();
+            players.push(testPlayer);
+            localStorage.setItem(PLAYERS_STORAGE_KEY, JSON.stringify(players));
+
+            showMessage('✅ Dados de teste criados! Senha: test1234', 'success', 'register');
+        }
+
+        // Adicionar botão de teste (remova na versão final)
+        const testBtn = document.createElement('button');
+        testBtn.className = 'btn btn-warning btn-small';
+        testBtn.textContent = '🧪 Criar Dados Teste';
+        testBtn.onclick = createTestData;
+        document.querySelector('.auth-footer').appendChild(testBtn);
+    </script>
+</body>
+</html>
